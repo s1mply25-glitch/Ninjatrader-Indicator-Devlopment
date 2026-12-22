@@ -1,0 +1,8 @@
+originals/*
+!originals/.gitkeep
+tests/fixtures/*
+!tests/fixtures/.gitkeep
+tests/evidence/*
+!tests/evidence/.gitkeep
+bin/
+obj/

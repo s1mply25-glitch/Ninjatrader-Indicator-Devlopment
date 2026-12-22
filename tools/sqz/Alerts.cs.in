@@ -1,0 +1,43 @@
+        private int lastAlertBar = -1;
+        private void CheckAlerts(Reading r)
+        {
+            if (State != State.Realtime || !r.Confirmed || !r.PriceValid || lastAlertBar == r.Index) return;
+            lastAlertBar = r.Index;
+            if (AlrtBuy && r.Trade > 0) Notify(r, "Confluence buy");
+            if (AlrtSell && r.Trade < 0) Notify(r, "Confluence sell");
+            if (AlrtTsTier && r.ScoreChanged) Notify(r, "Score tier " + r.ScoreTier);
+            if (AlrtMomUp && r.MomZero > 0) Notify(r, "Momentum above zero");
+            if (AlrtMomDn && r.MomZero < 0) Notify(r, "Momentum below zero");
+            if (AlrtFluxUp && r.FluxZero > 0) Notify(r, "Flux above zero");
+            if (AlrtFluxDn && r.FluxZero < 0) Notify(r, "Flux below zero");
+            if (AlrtSwingUp && r.Cross > 0) Notify(r, "Bullish swing");
+            if (AlrtSwingDn && r.Cross < 0) Notify(r, "Bearish swing");
+            if (r.BiasChanged)
+            {
+                if (AlrtConfBull && r.Strength == 2 && r.Bias > 0) Notify(r, "Strong bull");
+                if (AlrtConfBear && r.Strength == 2 && r.Bias < 0) Notify(r, "Strong bear");
+                if (AlrtWeakBull && r.Strength == 1 && r.Bias > 0) Notify(r, "Weak bull");
+                if (AlrtWeakBear && r.Strength == 1 && r.Bias < 0) Notify(r, "Weak bear");
+            }
+            if (AlrtSqzTight && r.EnterTight) Notify(r, "Tight squeeze");
+            if (AlrtSqzMid && r.EnterMid) Notify(r, "Mid squeeze");
+            if (AlrtSqzLoose && r.EnterLoose) Notify(r, "Loose squeeze");
+            if (AlrtDivReg && r.Regular > 0) Notify(r, "Regular bullish divergence");
+            if (AlrtDivReg && r.Regular < 0) Notify(r, "Regular bearish divergence");
+            if (AlrtDivHid && r.Hidden > 0) Notify(r, "Hidden bullish divergence");
+            if (AlrtDivHid && r.Hidden < 0) Notify(r, "Hidden bearish divergence");
+            if (AlrtSqzRelease && r.Released)
+                Notify(r, "Release" + (SqzPredictOn ? " direction " + r.Prediction +
+                    (r.SlopeValid ? ", slope " + r.ReleaseSlope.ToString("0.00") : "") : ""));
+            if (AlrtMtfAlign && r.JustAligned) Notify(r, r.Alignment > 0 ? "MTF aligned up" : "MTF aligned down");
+            if (AlrtMtfDiv && r.JustDiverged) Notify(r, r.MtfDivergence > 0 ? "Bull vs bearish frames" : "Bear vs bullish frames");
+            if (AlrtRegime && r.RegimeChanged) Notify(r, "Regime " + r.Regime + ", ADX " + r.Adx.ToString("0.0"));
+        }
+
+        private void Notify(Reading r, string message)
+        {
+            string detail = message + " | Mom " + ReadingText(r.MomValid, r.Mom) +
+                " | Flux " + ReadingText(r.FluxValid, r.Flux) + " | Score " + ReadingText(r.ScoreValid, r.Score);
+            Alert("Artemis." + r.Index + "." + message, Priority.Medium, Name + " • " + detail,
+                NinjaTrader.Core.Globals.InstallDir + @"\sounds\Alert1.wav", 0, Media.Brushes.Black, Media.Brushes.White);
+        }
