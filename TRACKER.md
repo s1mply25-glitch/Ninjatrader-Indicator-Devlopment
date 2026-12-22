@@ -1,5 +1,7 @@
 # Phase 1 tracker
 
+Personal use only. Target the latest stable NinjaTrader 8 Desktop release. See [confirmed decisions](docs/REVIEW.md#shared-decisions-and-limitations).
+
 Planning inventory complete for six public listings. [NinjaScript review](docs/REFERENCES.md) complete for planning. Pine PDF review pending due to the transfer limit. Owner approval pending. No Pine revision archived, code generated, NT8 build attempted or runtime behavior verified.
 
 Each row requires its own source manifest, feature inventory, shared calculation code, visual and non-visual classes, output dictionary, fixtures and evidence report. The order below is provisional. Every row must pass the common criteria below **and** its specific checks. Detailed dependencies and questions are in [Review](docs/REVIEW.md).

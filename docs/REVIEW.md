@@ -36,8 +36,10 @@ Combines cross-market sweeps, reclaim, scores, staged confirmation and cooldowns
 
 ## Shared decisions and limitations
 
-- Confirm private use versus distribution, target NT8 build, provider, contract months, time zone, trading hours, chart types and baseline periods. Prefer the latest accessible revisions at intake unless a specific historical revision is required. Freeze each before comparison.
+- Owner decision, 2026-12-22, all six indicators — personal use only. Preserve notices and review source terms. No distribution planned.
+- Target the latest stable NinjaTrader 8 Desktop release. The [official notes](https://ninjatrader.com/support/helpGuides/nt8/8_1_9.htm) list 8.1.9.3 as of this review. Check again before building and record the actual version in each test report.
+- Confirm data provider, instruments, contract months, time zone, trading hours, chart types and baseline periods. Prefer the latest accessible revisions at intake unless a specific historical revision is required. Freeze each before comparison.
 - Confirm the proposed output conventions and tolerances in [Validation](VALIDATION.md). Which alert channels and dashboard placements are essential? Assume full feature coverage until a specific exception is agreed.
 - See the [manual review](REFERENCES.md). NinjaScript sections reviewed. The Pine PDF still requires a smaller copy or accessible link for page-level review.
 - NT8 [AddDataSeries](https://ninjatrader.com/support/helpGuides/nt8/adddataseries.htm) warns against runtime-dependent series arguments and requires matching series registration in hosts where applicable. Verify selectable symbols and intervals in a prototype after approval. Fixed configurations would require explicit agreement if they restrict original settings.
-- Track decisions here with date, affected IDs, evidence, alternatives, owner decision and test impact. All questions above remain open. No approximation or feature removal has been approved.
+- Track decisions here with date, affected IDs, evidence, alternatives, owner decision and test impact. No approximation or feature removal has been approved.
